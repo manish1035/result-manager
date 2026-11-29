@@ -29,7 +29,7 @@ if DATABASE_URL.startswith("postgresql://"):
 ADMIN_USERNAME = os.environ.get("ADMIN_USERNAME", "manish")
 ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "" if ON_SERVER else "root")
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder=".")
 app.secret_key = os.environ.get("SECRET_KEY", "dev-only-change-me")
 app.config.update(SESSION_COOKIE_SAMESITE="Lax", SESSION_COOKIE_HTTPONLY=True)
 
