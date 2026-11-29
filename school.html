@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}School details{% endblock %}
+{% block content %}
+<h1>School details</h1>
+<form method="post" class="card">
+  <div class="grid">
+    <p><label>School name</label><input name="name" value="{{ school.name or '' }}" required></p>
+    <p><label>School address</label><input name="address" value="{{ school.address or '' }}" required></p>
+    <p><label>CBSE affiliation no.</label><input name="cbse_no" value="{{ school.cbse_no or '' }}" required></p>
+    <p><label>School no.</label><input name="school_no" value="{{ school.school_no or '' }}" required></p>
+    <p><label>School website</label><input name="website" value="{{ school.website or '' }}" required></p>
+    <p><label>Academic session</label><input name="session" value="{{ school.session or '' }}" placeholder="2026-27" required></p>
+  </div>
+  <button class="btn">Save</button>
+</form>
+{% if school.name %}
+<form method="post" action="{{ url_for('school_delete') }}" onsubmit="return confirm('Delete the school details?')">
+  <button class="btn danger sm">Delete school details</button>
+</form>
+{% endif %}
+{% endblock %}

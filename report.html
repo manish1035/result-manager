@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Report card · {{ s.name }}{% endblock %}
+{% block content %}
+<div class="row noprint" style="margin-bottom:14px">
+  <a class="btn ghost sm" href="{{ url_for('results') }}">← Class result</a>
+  <button class="btn sm" onclick="window.print()">Print / Save as PDF</button>
+</div>
+{% if not r.complete %}<div class="flash error">Some marks haven't been entered yet, so this result is incomplete.</div>{% endif %}
+<div class="card">
+  {% if school %}
+  <div style="text-align:center">
+    <h1 style="margin-bottom:2px">{{ school.name|upper }}</h1>
+    <div class="muted">{{ school.address }}</div>
+    <div class="row muted" style="justify-content:space-between;margin-top:8px;font-size:13px">
+      <span>CBSE Affiliation No: {{ school.cbse_no }}</span><span>School No: {{ school.school_no }}</span><span>{{ school.website }}</span>
+    </div>
+    <h2 style="font-size:18px;margin:14px 0 4px">REPORT CARD · CLASS XI</h2>
+    <div class="muted">Academic session {{ school.session }}</div>
+  </div>
+  {% else %}<div class="flash error noprint">Add school details to show them on the report card.</div>{% endif %}
+
+  <div class="grid" style="margin:18px 0">
+    <div><b>Roll no:</b> {{ s.rollno }}</div>
+    <div><b>Student's name:</b> {{ s.name|upper }}</div>
+    <div><b>Date of birth:</b> {{ s.dob }}</div>
+    <div><b>Mother's name:</b> Mrs. {{ s.mother|upper }}</div>
+    <div><b>Father's name:</b> Mr. {{ s.father|upper }}</div>
+  </div>
+
+  <div class="scroll"><table>
+    <tr><th>Subject</th><th class="num">PT-I (10)</th><th class="num">PT-II (10)</th><th class="num">Half yearly (30)</th>
+        <th class="num">Practical (15)</th><th class="num">Annual (35 / 50*)</th><th class="num">Total (100)</th><th class="num">Grade</th></tr>
+    {% for row in r.rows %}
+    <tr><td>{{ row.subject }}</td>
+      {% for e in ('pt1','pt2','hy','pe','ae') %}
+        {% set c = row.cells[e] %}
+        <td class="num">{% if c is none %}<span class="muted">—</span>{% elif c == 'missing' %}<span style="color:var(--danger)">?</span>{% else %}{{ c }}{% endif %}</td>
+      {% endfor %}
+      <td class="num"><b>{{ row.total }}</b></td><td class="num"><b>{{ row.grade }}</b></td></tr>
+    {% endfor %}
+    <tr><td colspan="6" style="text-align:right"><b>Grand total</b></td><td class="num"><b>{{ r.grand }} / {{ r.rows|length * 100 }}</b></td><td class="num">{{ r.percent }}%</td></tr>
+  </table></div>
+  <p class="muted" style="font-size:13px">* Subjects without a practical (English, Hindi, Maths) have the annual exam counted out of 50.
+     Grades: A1 91+, A2 81–90, B1 71–80, B2 61–70, C1 51–60, C2 41–50, D 33–40, E below 33.</p>
+  <p><b>Result:</b>
+    {% if not r.complete %}Incomplete{% elif not r.failed %}Promoted to Class XII{% else %}Supplementary in {{ r.failed|join(', ') }}{% endif %}</p>
+</div>
+{% endblock %}

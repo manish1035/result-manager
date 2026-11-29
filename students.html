@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Students{% endblock %}
+{% block content %}
+<div class="row" style="justify-content:space-between;margin-bottom:14px">
+  <h1 style="margin:0">Students</h1>
+  <a class="btn" href="{{ url_for('student_new') }}">+ Add student</a>
+</div>
+<div class="card scroll">
+{% if students %}
+<table>
+  <tr><th>Roll no</th><th>Name</th><th>Father</th><th>Mother</th><th>Date of birth</th><th>Subjects</th><th></th></tr>
+  {% for s in students %}
+  <tr>
+    <td>{{ s.rollno }}</td><td>{{ s.name }}</td><td>{{ s.father }}</td><td>{{ s.mother }}</td>
+    <td>{{ s.dob }}</td><td><span class="tag">{{ s.stream }}</span></td>
+    <td style="white-space:nowrap">
+      <a class="btn ghost sm" href="{{ url_for('student_edit', rollno=s.rollno) }}">Edit</a>
+      <form class="inline" method="post" action="{{ url_for('student_delete', rollno=s.rollno) }}"
+            onsubmit='return confirm({{ ("Delete " ~ s.name ~ " and all their marks?")|tojson }})'>
+        <button class="btn danger sm">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p class="muted">No students yet. Click <b>Add student</b> to start.</p>
+{% endif %}
+</div>
+{% endblock %}

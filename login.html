@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<div class="card" style="max-width:380px;margin:60px auto">
+  <h1>📘 Class XI Result Manager</h1>
+  <form method="post">
+    <p><label>User name</label><input name="username" autofocus required></p>
+    <p><label>Password</label><input name="password" type="password" required></p>
+    <button class="btn">Log in</button>
+  </form>
+</div>
+{% endblock %}

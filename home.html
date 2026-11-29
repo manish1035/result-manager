@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ school.name if school else "Welcome" }}</h1>
+{% if not school %}
+  <div class="flash error">Start by adding your <a href="{{ url_for('school') }}">school details</a>.</div>
+{% endif %}
+<div class="grid tiles">
+  <a class="card" href="{{ url_for('school') }}"><b>🏫 School details</b><span class="muted">Name, CBSE no., session</span></a>
+  <a class="card" href="{{ url_for('students') }}"><b>👩‍🎓 Students ({{ count }})</b><span class="muted">Add, edit, delete students</span></a>
+  <a class="card" href="{{ url_for('marks_menu') }}"><b>✏️ Marks entry</b><span class="muted">PT-I, PT-II, Half yearly, Practical, Annual</span></a>
+  <a class="card" href="{{ url_for('results') }}"><b>📊 Results</b><span class="muted">Report cards, class result, promoted list</span></a>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Results{% endblock %}
+{% block content %}
+<h1>Class result</h1>
+<div class="row noprint" style="margin-bottom:14px">
+  <a class="btn {{ '' if show == 'all' else 'ghost' }} sm" href="{{ url_for('results') }}">All students</a>
+  <a class="btn {{ '' if show == 'promoted' else 'ghost' }} sm" href="{{ url_for('results', show='promoted') }}">Promoted list</a>
+  <a class="btn {{ '' if show == 'supplementary' else 'ghost' }} sm" href="{{ url_for('results', show='supplementary') }}">Supplementary list</a>
+  <button class="btn ghost sm" onclick="window.print()">Print</button>
+</div>
+<div class="card scroll">
+{% if rows %}
+<table>
+  <tr><th>Roll</th><th>Name</th><th>Subjects</th><th class="num">Total / 500</th><th class="num">%</th><th>Status</th><th class="noprint"></th></tr>
+  {% for x in rows %}
+  <tr>
+    <td>{{ x.s.rollno }}</td><td>{{ x.s.name }}</td><td>{{ x.s.stream }}</td>
+    <td class="num">{{ x.r.grand }}</td><td class="num">{{ x.r.percent }}</td>
+    <td><span class="tag {{ x.status.split()[0] }}">{{ x.status }}</span>
+        {% if x.r.failed %}<span class="muted"> ({{ x.r.failed|join(', ') }})</span>{% endif %}</td>
+    <td class="noprint"><a class="btn ghost sm" href="{{ url_for('report', rollno=x.s.rollno) }}">Report card</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}<p class="muted">Nothing to show.</p>{% endif %}
+</div>
+<p class="muted">Promoted = grade D or better in every subject. Supplementary = failed (grade E) in 1–2 subjects. Incomplete = some marks not entered yet.</p>
+{% endblock %}

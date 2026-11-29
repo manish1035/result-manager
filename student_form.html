@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ "Add" if new else "Edit" }} student{% endblock %}
+{% block content %}
+<h1>{{ "Add student" if new else "Edit student · Roll no " ~ s.rollno }}</h1>
+<form method="post" class="card">
+  <div class="grid">
+    {% if new %}<p><label>Roll no</label><input name="rollno" value="{{ s.rollno or '' }}" inputmode="numeric" required></p>{% endif %}
+    <p><label>Student name</label><input name="name" value="{{ s.name or '' }}" required></p>
+    <p><label>Father's name</label><input name="father" value="{{ s.father or '' }}" required></p>
+    <p><label>Mother's name</label><input name="mother" value="{{ s.mother or '' }}" required></p>
+    <p><label>Date of birth (DD/MM/YYYY)</label><input name="dob" value="{{ s.dob or '' }}" required></p>
+    <p><label>Subjects</label>
+      <select name="stream">
+        {% for name in streams %}<option {{ 'selected' if s.stream == name }}>{{ name }}</option>{% endfor %}
+      </select></p>
+  </div>
+  {% if not new %}<p class="muted">Changing subjects removes marks already entered for subjects the student no longer takes.</p>{% endif %}
+  <button class="btn">{{ "Add student" if new else "Save changes" }}</button>
+  <a class="btn ghost" href="{{ url_for('students') }}">Cancel</a>
+</form>
+{% endblock %}

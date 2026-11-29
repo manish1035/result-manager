@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h1>{{ title }} · marks entry</h1>
+{% if not students %}
+  <div class="card muted">Add students first on the <a href="{{ url_for('students') }}">Students</a> page.</div>
+{% else %}
+<p class="muted">Leave a box empty if marks aren't available yet. If a student was absent, enter 0.</p>
+<form method="post" class="card scroll">
+  <table>
+    <tr><th>Roll</th><th>Name</th>
+      {% for subj in subjects %}<th class="num">{{ names[subj] }}<br><span style="text-transform:none">/ {{ max_marks(exam, subj) }}</span></th>{% endfor %}
+    </tr>
+    {% for st in students %}
+    <tr>
+      <td>{{ st.rollno }}</td><td>{{ st.name }}</td>
+      {% for subj in subjects %}
+      <td class="num">
+        {% if subj in streams[st.stream] %}
+          {% set v = marks.get((st.rollno, exam, subj)) %}
+          <input name="m_{{ st.rollno }}_{{ subj }}" value="{{ '' if v is none else v }}"
+                 inputmode="numeric" style="width:70px;text-align:center">
+        {% else %}<span class="muted">—</span>{% endif %}
+      </td>
+      {% endfor %}
+    </tr>
+    {% endfor %}
+  </table>
+  <p><button class="btn">Save all marks</button></p>
+</form>
+{% endif %}
+{% endblock %}

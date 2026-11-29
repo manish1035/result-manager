@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Marks entry{% endblock %}
+{% block content %}
+<h1>Marks entry</h1>
+<div class="grid tiles">
+  {% for key, name in exams.items() %}
+  <a class="card" href="{{ url_for('marks_entry', exam=key) }}"><b>{{ name }}</b>
+    <span class="muted">{% if key in ('pt1','pt2') %}Out of 40{% elif key == 'pe' %}Out of 30 (science & CS){% else %}English/Hindi/Maths out of 80, others out of 70{% endif %}</span></a>
+  {% endfor %}
+</div>
+{% endblock %}
